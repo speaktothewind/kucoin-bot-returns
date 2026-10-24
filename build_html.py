@@ -216,6 +216,26 @@ TEMPLATE = r"""<!DOCTYPE html>
           <span class="s" id="needed" style="font-size:19px;font-weight:600"></span>
         </div>
       </div>
+
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <div class="outk" style="margin-bottom:8px">Keep that target ahead of inflation</div>
+        <div class="row" style="align-items:center;flex-wrap:wrap">
+          <input type="number" id="infl" value="3" min="0" step="0.1" style="max-width:90px">
+          <span class="muted small">% inflation &times;&nbsp;</span>
+          <div class="seg" id="inflMult">
+            <button data-m="1" class="on">1.0</button>
+            <button data-m="1.1">1.1</button>
+            <button data-m="1.2">1.2</button>
+            <button data-m="1.3">1.3</button>
+            <button data-m="1.5">1.5</button>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="stat"><div class="l">Capital needed</div><div class="s" id="inflNeeded">—</div></div>
+          <div class="stat"><div class="l">Leave in the bots each week</div><div class="s" id="inflKeep">—</div></div>
+        </div>
+        <div class="foot small" id="inflNote"></div>
+      </div>
       <div class="foot small" id="calcnote"></div>
     </div>
   </div>
@@ -368,7 +388,7 @@ document.querySelectorAll('#tbl th[data-s]').forEach(th=>th.onclick=()=>{
 
 /* ---- calculator ---- */
 const coinMap={}; DATA.coins.forEach(c=>coinMap[c.ticker]=c);
-let basis='annual', src='latest';
+let basis='annual', src='latest', inflMult=1;
 function fillSel(list){
   const sel=$("coinSel"), keep=sel.value;
   let opts='<option value="__PORT_LATEST">Portfolio avg — latest</option>'+
@@ -419,6 +439,17 @@ function calc(){
   const netRateWk = basis==='annual'? r/52 : basis==='monthly'? r*12/52 : r;
   const eff = netRateWk*(1-tax);
   $("needed").textContent = eff>0 ? fmtBig(tgt/eff) : '—';
+  // inflation: the pot must grow infl×mult a year, so that slice of the after-tax return stays in
+  const infl=(parseFloat($("infl").value)||0)/100, grow=infl*inflMult;
+  const spendRate=eff*52-grow;   // after-tax annual return left to spend
+  const capInfl= spendRate>0 ? tgt*52/spendRate : 0;
+  $("inflNeeded").textContent = spendRate>0 ? fmtBig(capInfl) : '—';
+  $("inflKeep").textContent = spendRate>0 ? fmtMoney(capInfl*grow/52) : '—';
+  $("inflNote").innerHTML = spendRate>0
+    ? 'The pot grows <b>'+(grow*100).toFixed(2)+'%</b> a year, so the '+fmtMoney(tgt)+'/week can rise with prices'+
+      (inflMult>1?' and a bit more':'')+'. Without this, in 10 years '+fmtMoney(tgt)+' buys what '+
+      fmtMoney(tgt/Math.pow(1+infl,10))+' buys today.'
+    : 'The after-tax return ('+(eff*52*100).toFixed(2)+'%) does not beat '+(grow*100).toFixed(2)+'% a year — no amount of capital keeps up.';
   $("calcnote").innerHTML='Using <b>'+(basis==='annual'?'annual':basis)+'</b> rate of <b>'+
      ($("rate").value||0)+'%</b> on <b>'+fmtBig(amt)+'</b> at <b>'+($("tax").value||0)+'%</b> tax. '+
      'Weekly = rate ÷ 52 (gross of fees/slippage).';
@@ -431,7 +462,9 @@ document.querySelectorAll('#basis button').forEach(b=>b.onclick=()=>{basis=b.dat
 $("srcLatest").onclick=()=>{src='latest';$("srcLatest").classList.add('on');$("srcAvg").classList.remove('on');loadCoin();};
 $("srcAvg").onclick=()=>{src='avg9';$("srcAvg").classList.add('on');$("srcLatest").classList.remove('on');loadCoin();};
 document.querySelectorAll('.preset').forEach(p=>p.onclick=()=>{$("tax").value=p.dataset.t;calc();});
-['amount','rate','tax','target'].forEach(id=>$(id).addEventListener('input',()=>{ if(id==='rate')$("coinSel").value='__CUSTOM'; calc();}));
+function setMultBtns(){ document.querySelectorAll('#inflMult button').forEach(b=>b.classList.toggle('on',+b.dataset.m===inflMult)); }
+document.querySelectorAll('#inflMult button').forEach(b=>b.onclick=()=>{inflMult=+b.dataset.m;setMultBtns();calc();});
+['amount','rate','tax','target','infl'].forEach(id=>$(id).addEventListener('input',()=>{ if(id==='rate')$("coinSel").value='__CUSTOM'; calc();}));
 
 /* ---- which coins the page is about: Top N, All, or My coins (client-side) ---- */
 const MODES={top25:25,top30:30,top40:40,top50:50}, MAX_PICK=30, PICK_KEY='kucoin-bot-pick-v1';
@@ -544,7 +577,7 @@ const SAVE_KEY='kucoin-bot-calc-v1';
 function saveState(){
   const s={mode, fEnable:$("fEnable").checked, fThresh:$("fThresh").value, fBasis:$("fBasis").value,
     amount:$("amount").value, coinSel:$("coinSel").value, basis, src,
-    rate:$("rate").value, tax:$("tax").value, target:$("target").value};
+    rate:$("rate").value, tax:$("tax").value, target:$("target").value, infl:$("infl").value, inflMult};
   let ok=true; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(s)); }catch(e){ ok=false; }   // e.g. a private window
   const b=$("saveBtn"); b.textContent= ok? 'Saved \u2713' : 'Can\u2019t save in this browser'; b.classList.toggle('saved',ok);
   setTimeout(()=>{ b.textContent='Save'; b.classList.remove('saved'); }, ok? 1600 : 3000);
@@ -558,6 +591,8 @@ function restoreState(){
   if(s.amount!==undefined)$("amount").value=s.amount;
   if(s.tax!==undefined)$("tax").value=s.tax;
   if(s.target!==undefined)$("target").value=s.target;
+  if(s.infl!==undefined)$("infl").value=s.infl;
+  if(s.inflMult)inflMult=s.inflMult; setMultBtns();
   basis=s.basis||'annual'; src=s.src||'latest';
   $("srcLatest").classList.toggle('on',src==='latest');
   $("srcAvg").classList.toggle('on',src==='avg9');

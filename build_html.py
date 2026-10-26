@@ -576,7 +576,8 @@ function recompute(){
     $("cards").innerHTML='<div class="card neu" style="grid-column:1/-1"><div class="k">No coins picked</div><div class="note">Tick coins in the table below to see their numbers.</div></div>';
   }
   $("tfNote").innerHTML = PORT && PORT.tfsUsed.length
-    ? '<b>*</b> Includes coins tested on '+PORT.tfsUsed.map(t=>TF_NAME[t]||t).join(' / ')+' candles, not 30-minute: TradingView\u2019s 30-minute data no longer reaches back that far. '+
+    ? '<b>*</b> Includes coins tested on '+PORT.tfsUsed.map(t=>TF_NAME[t]||t).join(' / ')+' candles, not 30-minute. For the oldest months that is TradingView\u2019s limit: '+
+      'its 30-minute history stops at 01/01/2025. A few patchy coins use bigger candles to cover gaps, as in the 80/63 sheets. '+
       'Spot check on the 80/63 grid, Sep 25: BTC 6.72% on 30-minute vs 6.68% on 1-hour, SOL 23.48% vs 24.34%.'
     : '';
 

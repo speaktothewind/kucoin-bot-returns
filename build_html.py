@@ -131,6 +131,14 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 
   <div class="panel pbar" style="margin-top:18px">
+    <span class="plabel">Grid</span>
+    <div class="seg" id="gridSel">
+      <button data-g="80-63" class="on">80% range · 63 levels</button>
+      <button data-g="90-90">90% range · 90 levels</button>
+    </div>
+  </div>
+
+  <div class="panel pbar" style="margin-top:10px">
     <span class="plabel">Coins</span>
     <div class="seg" id="picker">
       <button data-m="top25" class="on">Top 25</button>
@@ -158,6 +166,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <div class="panel chartbox">
     <div class="leg">Equal-weight average trailing-12-month bot return across the <span id="legSet">top 25 coins</span>, by snapshot month.</div>
     <div id="chart"></div>
+    <div class="foot small" id="tfNote"></div>
   </div>
 
   <h2>Investment &amp; weekly income calculator</h2>
@@ -270,7 +279,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       portfolio average dropped from <b id="f1"></b> to <b id="f2"></b> (<b id="f3"></b>). Almost every coin's
       reading remains compressed versus late 2025 — which is consistent with
       being near a cycle bottom.</p>
-      <p><b>Volatility pays, size doesn't.</b> Grid bots earn from oscillation, so the mega-caps return little
+      <p><b>Volatility pays, size doesn't</b> (figures below are the 80/63 grid). Grid bots earn from oscillation, so the mega-caps return little
       (BTC ~6%, TRX ~2%, BNB ~8%, ETH ~12%) while smaller, more volatile large-caps return far more
       (ZEC ~82%, NEAR ~37%, TAO ~35%, UNI/HYPE ~31%). ZEC is an outlier driven by a large directional run and may not repeat.</p>
       <p><b>Caveats.</b> Backtested ≠ future; past bot performance assumes similar volatility and the same settings.
@@ -282,18 +291,25 @@ TEMPLATE = r"""<!DOCTYPE html>
 </div>
 
 <script>
-const DATA = __DATA__;
+const SETS = __DATA__;
+let GRID = '80-63', DATA = SETS[GRID];
+const TF_NAME = {'45':'45-minute','60':'1-hour','120':'2-hour','180':'3-hour','240':'4-hour','1D':'daily'};
 const fmtMoney = n => "A$"+ n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtBig = n => "A$"+ Math.round(n).toLocaleString();
 const $ = id => document.getElementById(id);
 
 /* meta line + insight cards */
-const M = DATA.meta;
-$("metaline").innerHTML =
-  '<span class="pill">Source: '+M.source+'</span>'+
-  '<span class="pill">Window: '+M.window+'</span>'+
-  '<span class="pill" id="pillSet"></span>'+
-  '<span class="pill">Generated '+M.generated+'</span>';
+function renderMeta(){
+  const M = DATA.meta;
+  $("metaline").innerHTML =
+    '<span class="pill">Grid: '+M.grid+'</span>'+
+    '<span class="pill">Source: '+M.source+'</span>'+
+    '<span class="pill">Window: '+M.window+'</span>'+
+    '<span class="pill" id="pillSet"></span>'+
+    '<span class="pill">Generated '+M.generated+'</span>';
+  $("f0").textContent = DATA.months[DATA.months.length-1];
+  $("allN").textContent = DATA.coins.length;
+}
 
 function renderCards(P){
   $("cards").innerHTML = [
@@ -306,10 +322,8 @@ function renderCards(P){
   ].map(c=>'<div class="card '+c[2]+'"><div class="k">'+c[0]+'</div><div class="v '+c[2]+'">'+c[1]+'</div><div class="note">'+c[3]+'</div></div>').join('');
 }
 
-$("f0").textContent = DATA.months[DATA.months.length-1];
-
 /* ---- line chart of portfolio series ---- */
-function drawChart(S){
+function drawChart(S, flags){
   const w=1040,h=230,padL=42,padR=16,padT=18,padB=28;
   const s=S, pts=s.map((v,i)=>[i,v]).filter(p=>p[1]!==null), vals=pts.map(p=>p[1]);
   const mn=Math.min(...vals), mx=Math.max(...vals);
@@ -322,7 +336,7 @@ function drawChart(S){
     axis+='<text x="'+(padL-8)+'" y="'+(y+4)+'" fill="#737d92" font-size="11" text-anchor="end">'+g+'%</text>';
   }
   let labels='';
-  DATA.months.forEach((m,i)=> labels+='<text x="'+X(i)+'" y="'+(h-8)+'" fill="#a7b0c0" font-size="11" text-anchor="middle">'+m+'</text>');
+  DATA.months.forEach((m,i)=> labels+='<text x="'+X(i)+'" y="'+(h-8)+'" fill="'+(flags[i]?'#ffce3d':'#a7b0c0')+'" font-size="11" text-anchor="middle">'+m+(flags[i]?'*':'')+'</text>');
   const path=pts.map((p,j)=>(j?'L':'M')+X(p[0])+' '+Y(p[1])).join(' ');
   const area=path+' L'+X(pts[pts.length-1][0])+' '+(h-padB)+' L'+X(pts[0][0])+' '+(h-padB)+' Z';
   let dots='';
@@ -371,7 +385,7 @@ function renderTable(){
       '<td class="l"><span class="tk">'+c.ticker+'</span><span class="nm">'+c.name+'</span></td>'+
       '<td>'+c.mcap+'</td>'+
       '<td class="l"><span class="tag">'+c.cat+'</span></td>'+
-      '<td>'+c.latest.toFixed(2)+'%</td>'+
+      '<td>'+c.latest.toFixed(2)+'%'+(bigTf(c.tfs[c.tfs.length-1])?'<sup title="tested on '+TF_NAME[c.tfs[c.tfs.length-1]]+' candles">*</sup>':'')+'</td>'+
       '<td class="muted">'+c.avg9.toFixed(2)+'%</td>'+
       '<td>'+c.wk_latest.toFixed(3)+'%</td>'+
       '<td class="l">'+spark(c.series)+'</td>'+
@@ -387,7 +401,8 @@ document.querySelectorAll('#tbl th[data-s]').forEach(th=>th.onclick=()=>{
 });
 
 /* ---- calculator ---- */
-const coinMap={}; DATA.coins.forEach(c=>coinMap[c.ticker]=c);
+let coinMap={}; DATA.coins.forEach(c=>coinMap[c.ticker]=c);
+const bigTf = tf => !!tf && tf!=='30';
 let basis='annual', src='latest', inflMult=1;
 function fillSel(list){
   const sel=$("coinSel"), keep=sel.value;
@@ -522,6 +537,8 @@ function computePort(list){
     ns.push(v.length);
   }
   const avg9=list.reduce((a,c)=>a+c.avg9,0)/list.length;
+  const flags=DATA.months.map((_,i)=> list.some(c=>c.series[i]!==null && bigTf(c.tfs[i])));
+  const tfsUsed=[...new Set(list.flatMap(c=>c.tfs.filter(bigTf)))];
   const lats=list.map(c=>c.latest);
   const firstIdx=series.findIndex(x=>x!==null), lastIdx=series.length-1;
   // like-for-like: the change compares only coins that have a figure in both the first and the latest month
@@ -529,7 +546,7 @@ function computePort(list){
   const avgAt=i=> both.reduce((a,c)=>a+c.series[i],0)/both.length;
   return {series, ns, latest:[...series].reverse().find(x=>x!==null), first:series[firstIdx], firstIdx,
           chgN:both.length, chgFrom:both.length? avgAt(firstIdx) : null, chgTo:both.length? avgAt(lastIdx) : null,
-          avg9, n:list.length, minLat:Math.min(...lats), maxLat:Math.max(...lats)};
+          avg9, n:list.length, minLat:Math.min(...lats), maxLat:Math.max(...lats), flags, tfsUsed};
 }
 function applyExcl(){
   const inc=new Set(getIncluded().map(c=>c.ticker)), sel=new Set(selectedCoins().map(c=>c.ticker));
@@ -553,11 +570,16 @@ function recompute(){
   const excl=sel.filter(c=>!incSet.has(c.ticker)).map(c=>c.ticker);
   PORT=computePort(inc);
   fillSel(sel);
-  if(PORT){ drawChart(PORT.series); renderCards(PORT); }
+  if(PORT){ drawChart(PORT.series, PORT.flags); renderCards(PORT); }
   else {
     $("chart").innerHTML='<div class="empty">Tick coins in the table below to see their average here.</div>';
     $("cards").innerHTML='<div class="card neu" style="grid-column:1/-1"><div class="k">No coins picked</div><div class="note">Tick coins in the table below to see their numbers.</div></div>';
   }
+  $("tfNote").innerHTML = PORT && PORT.tfsUsed.length
+    ? '<b>*</b> Includes coins tested on '+PORT.tfsUsed.map(t=>TF_NAME[t]||t).join(' / ')+' candles, not 30-minute: TradingView\u2019s 30-minute data no longer reaches back that far. '+
+      'Spot check on the 80/63 grid, Sep 25: BTC 6.72% on 30-minute vs 6.68% on 1-hour, SOL 23.48% vs 24.34%.'
+    : '';
+
   updatePortOptions(PORT);
   setNotes(PORT);
   applyExcl();
@@ -577,7 +599,7 @@ const SAVE_KEY='kucoin-bot-calc-v1';
 function saveState(){
   const s={mode, fEnable:$("fEnable").checked, fThresh:$("fThresh").value, fBasis:$("fBasis").value,
     amount:$("amount").value, coinSel:$("coinSel").value, basis, src,
-    rate:$("rate").value, tax:$("tax").value, target:$("target").value, infl:$("infl").value, inflMult};
+    rate:$("rate").value, tax:$("tax").value, target:$("target").value, infl:$("infl").value, inflMult, grid:GRID};
   let ok=true; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(s)); }catch(e){ ok=false; }   // e.g. a private window
   const b=$("saveBtn"); b.textContent= ok? 'Saved \u2713' : 'Can\u2019t save in this browser'; b.classList.toggle('saved',ok);
   setTimeout(()=>{ b.textContent='Save'; b.classList.remove('saved'); }, ok? 1600 : 3000);
@@ -597,6 +619,7 @@ function restoreState(){
   $("srcLatest").classList.toggle('on',src==='latest');
   $("srcAvg").classList.toggle('on',src==='avg9');
   setBasisBtns();
+  useGrid(s.grid, true);           // an older save has no grid: 80/63
   useMode(s.mode); renderTable();   // an older save has no mode: Top 25
   recompute();                      // fills the calculator list for that set
   $("coinSel").value=s.coinSel||'__PORT_AVG';
@@ -607,7 +630,23 @@ function restoreState(){
 }
 $("saveBtn").onclick=saveState;
 
-$("allN").textContent=DATA.coins.length;
+/* ---- grid setting: 80/63 or 90/90 swaps the whole page's data ---- */
+function useGrid(g, quiet){
+  if(!SETS[g]) g='80-63';
+  GRID=g; DATA=SETS[g];
+  coinMap={}; DATA.coins.forEach(c=>coinMap[c.ticker]=c);
+  document.querySelectorAll('#gridSel button').forEach(b=>b.classList.toggle('on',b.dataset.g===GRID));
+  renderMeta();
+  if(quiet) return;
+  updatePickerUI(); renderTable(); recompute();
+  if($("coinSel").value!=='__CUSTOM') loadCoin();
+}
+document.querySelectorAll('#gridSel button').forEach(b=>{
+  if(!SETS[b.dataset.g]){ b.disabled=true; b.title='Not tested yet'; }
+  b.onclick=()=>useGrid(b.dataset.g);
+});
+
+renderMeta();
 updatePickerUI(); renderTable(); setBasisBtns(); recompute();
 if(!restoreState()){ $("coinSel").value='__PORT_AVG'; loadCoin(); }
 </script>

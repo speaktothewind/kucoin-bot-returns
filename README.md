@@ -7,7 +7,7 @@ snapshot is published.
 **Live:** https://speaktothewind.github.io/kucoin-bot-returns/ (GitHub Pages, auto-deploys on push)
 **Local:** [`KuCoin-Top25-Bot-Returns.html`](KuCoin-Top25-Bot-Returns.html) — double-click it; no server needed.
 
-Styling follows the shared **Session Ledger theme** (slate panels, Archivo + IBM Plex Mono, teal/orange
+Styling follows the shared **Session Ledger theme** (slate panels, Archivo + Satoshi, teal/orange
 signals, yellow accent) — same design language as the NAS100 P&L tracker. The theme lives in
 `build_html.py`; regenerating keeps it.
 

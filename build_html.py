@@ -13,7 +13,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <title>KuCoin Bot Returns — Top 25 by Market Cap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet">
 <style>
   /* Session Ledger theme — matches nas100-pnl-tracker */
   :root{
@@ -21,7 +22,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     --txt:#f0f3f8; --mut:#a7b0c0; --dim:#737d92;
     --brand:#ffce3d; --brand-ink:#1d1608;
     --accent:#37d3bc; --accent2:#ffce3d; --warn:#ffce3d; --bad:#ff8e5e;
-    --sans:"Archivo",-apple-system,sans-serif; --mono:"IBM Plex Mono","SF Mono",monospace;
+    --sans:"Archivo",-apple-system,sans-serif; --mono:"Satoshi",-apple-system,sans-serif;
     --shadow:none;
   }
   *{box-sizing:border-box}

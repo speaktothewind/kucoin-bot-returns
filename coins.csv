@@ -1,89 +1,88 @@
 ticker,name,rank,mcap,mcap_b,cat
-BTC,Bitcoin,1,1.6T,1558.8,Currency
-ETH,Ethereum,2,275.8B,275.8,Chain
-BNB,BNB,4,92.4B,92.4,Chain / CeFi
-XRP,XRP,5,79.4B,79.4,Currency
-SOL,Solana,7,56.5B,56.5,Chain
-TRX,TRON,8,28.7B,28.7,Currency / Chain
-HYPE,Hyperliquid,9,22.3B,22.3,Chain
-ZEC,Zcash,10,21.6B,21.6,Currency
-XMR,Monero,12,11.3B,11.3,Currency
-LINK,Chainlink,13,8.8B,8.8,Infra / RWA
-ADA,Cardano,15,7.1B,7.1,Chain
-XLM,Stellar,16,6B,6,Chain
-NEAR,NEAR Protocol,17,5.8B,5.8,Chain
-BCH,Bitcoin Cash,18,5.7B,5.7,Currency
-UNI,Uniswap,21,4.4B,4.4,DeFi
-LTC,Litecoin,22,4.4B,4.4,Currency
-AVAX,Avalanche,25,3.8B,3.8,Chain / RWA
-SUI,Sui,26,3.7B,3.7,Chain
-GRAM,Gram (prev. Toncoin),27,3.4B,3.4,Currency
-HBAR,Hedera,28,3.2B,3.2,Chain
-TAO,Bittensor,32,2.8B,2.8,Chain / AI
-CRO,Cronos,34,2.6B,2.6,Chain
-ENA,Ethena,35,2.5B,2.5,DeFi
-QNT,Quant,37,2.4B,2.4,Infra / RWA
-AAVE,Aave,40,2.1B,2.1,DeFi
-ONDO,Ondo,42,2B,2,DeFi / RWA
-ASTER,Aster,44,1.9B,1.9,Exchange
-DOT,Polkadot,46,1.6B,1.6,Chain
-WLFI,World Liberty Financial,48,1.6B,1.6,DeFi
-SKY,Sky,49,1.6B,1.6,DeFi
-MNT,Mantle,50,1.6B,1.6,Chain
-WLD,Worldcoin,52,1.5B,1.5,Chain
-ICP,Internet Computer,53,1.4B,1.4,Chain / AI
-MORPHO,Morpho,54,1.3B,1.3,DeFi
-VVV,Venice Token,56,1.1B,1.1,Blockchain Service
-ARB,Arbitrum,57,1.1B,1.1,Chain
-ETC,Ethereum Classic,58,1.1B,1.1,Chain
-JST,JUST,59,1.1B,1.1,DeFi
-KCS,KuCoin Token,61,992.6M,1,Chain
-POL,Polygon (prev. MATIC),62,979.4M,1,Chain / CeFi
-KAS,Kaspa,63,910.3M,0.9,Chain
-ALGO,Algorand,65,865.3M,0.9,Chain
-JUP,Jupiter,66,855.5M,0.9,DeFi
-RENDER,Render,67,811.3M,0.8,Blockchain Services
-AERO,Aerodrome Finance,68,810M,0.8,DeFi
-ATOM,Cosmos,69,808.7M,0.8,Chain
-LIT,Lighter,70,785.1M,0.8,Infra / Blockchain Services
-ZRO,LayerZero,71,744.5M,0.7,Blockchain Infrastructure / Infra
-FIL,Filecoin,72,728.7M,0.7,Infra / DePin
-INJ,Injective,73,725.9M,0.7,Chain / AI
-XDC,XDC Network,75,672.1M,0.7,Chain / RWA
-CAKE,PancakeSwap,76,667.9M,0.7,DeFi
-DASH,Dash,77,617.8M,0.6,Currency
-STX,Stacks,78,609.3M,0.6,Chain
-ETHFI,ether.fi,79,605.8M,0.6,DeFi
-APT,Aptos,80,559.2M,0.6,Chain
-FLR,Flare,82,527.7M,0.5,Chain
-PYTH,Pyth Network,83,521.6M,0.5,Blockchain Infrastructure / Infra
-VET,VeChain,84,502.9M,0.5,Chain / RWA
-TIA,Celestia,88,470.1M,0.5,Chain / RWA
-CRV,Curve DAO Token,91,450M,0.5,DeFi
-RAY,Raydium,93,441.6M,0.4,DeFi
-VIRTUAL,Virtuals Protocol,94,390.1M,0.4,Blockchain Infrastructure / Gaming
-FET,Artificial Superintelligence Alliance,95,388.9M,0.4,Infra / AI
-XPL,Plasma,96,388M,0.4,Blockchain
-SEI,Sei,97,366.4M,0.4,Chain
-BTT,BitTorrent [New],98,346.7M,0.3,Blockchain Services / DePin
-BSV,Bitcoin SV,99,344.4M,0.3,Currency
-STRK,Starknet,100,335.3M,0.3,Chain
-PENDLE,Pendle,102,323.5M,0.3,DeFi
-FF,Falcon Finance,104,304.8M,0.3,DeFi
-SUN,Sun [New],107,291.7M,0.3,Currency / DeFi
-XTZ,Tezos,109,279.1M,0.3,Chain
-LDO,Lido DAO,110,277.3M,0.3,DeFi
-OP,Optimism,111,258.5M,0.3,Chain
-IMX,Immutable,114,246M,0.2,Chain
-CFX,Conflux,115,246.1M,0.2,Chain
-LUNC,Terra Classic,116,236.8M,0.2,Chain
-DCR,Decred,117,234M,0.2,Currency
-GRT,The Graph,120,227.2M,0.2,Infra / AI
-RUNE,THORChain,123,215.4M,0.2,Chain
-AR,Arweave,125,207.9M,0.2,Infra / DePin
-ENS,Ethereum Name Service,126,207.5M,0.2,Blockchain Services
-JTO,Jito,129,199.5M,0.2,DeFi
-ZBCN,Zebec Network,130,198.7M,0.2,DeFi
-SYRUP,Maple Finance,133,191.8M,0.2,DeFi
-TWT,Trust Wallet Token,137,181.6M,0.2,Blockchain Services
-SOON,SOON,138,180.5M,0.2,NFT
+BTC,Bitcoin,1,1.2T,1189.9,Currency
+ETH,Ethereum,2,202.5B,202.5,Chain
+BNB,BNB,4,73.8B,73.8,Chain / CeFi
+XRP,XRP,6,59.3B,59.3,Currency
+SOL,Solana,7,42.3B,42.3,Chain
+TRX,TRON,8,27.7B,27.7,Currency / Chain
+HYPE,Hyperliquid,9,16.5B,16.5,Chain
+ZEC,Zcash,10,13.2B,13.2,Currency
+LINK,Chainlink,14,6.8B,6.8,Infra / RWA
+ADA,Cardano,15,5.3B,5.3,Chain
+XLM,Stellar,17,4.3B,4.3,Chain
+BCH,Bitcoin Cash,19,4.3B,4.3,Currency
+NEAR,NEAR Protocol,20,4.2B,4.2,Chain
+LTC,Litecoin,21,3.3B,3.3,Currency
+UNI,Uniswap,23,3B,3,DeFi
+AVAX,Avalanche,24,2.9B,2.9,Chain / RWA
+SUI,Sui,26,2.8B,2.8,Chain
+GRAM,Gram (prev. Toncoin),28,2.7B,2.7,Currency
+HBAR,Hedera,32,2.2B,2.2,Chain
+TAO,Bittensor,33,2.2B,2.2,Chain / AI
+CRO,Cronos,35,2B,2,Chain
+QNT,Quant,37,1.7B,1.7,Infra / RWA
+AAVE,Aave,41,1.5B,1.5,DeFi
+ENA,Ethena,43,1.4B,1.4,DeFi
+ONDO,Ondo,45,1.4B,1.4,DeFi / RWA
+ASTER,Aster,46,1.3B,1.3,Exchange
+MNT,Mantle,48,1.3B,1.3,Chain
+JST,JUST,49,1.2B,1.2,DeFi
+SKY,Sky,50,1.2B,1.2,DeFi
+VVV,Venice Token,51,1.2B,1.2,Blockchain Service
+DOT,Polkadot,52,1.1B,1.1,Chain
+ICP,Internet Computer,53,1.1B,1.1,Chain / AI
+MORPHO,Morpho,55,984.7M,1,DeFi
+WLD,Worldcoin,56,921.9M,0.9,Chain
+ETC,Ethereum Classic,57,882.1M,0.9,Chain
+ZRO,LayerZero,59,833.5M,0.8,Blockchain Infrastructure / Infra
+ARB,Arbitrum,60,821.8M,0.8,Chain
+KCS,KuCoin Token,61,800.7M,0.8,Chain
+POL,Polygon (prev. MATIC),62,795.8M,0.8,Chain / CeFi
+JUP,Jupiter,64,778.5M,0.8,DeFi
+ALGO,Algorand,66,726.5M,0.7,Chain
+KAS,Kaspa,67,715.7M,0.7,Chain
+RENDER,Render,68,712.3M,0.7,Blockchain Services
+LIT,Lighter,69,687.2M,0.7,Infra / Blockchain Services
+ATOM,Cosmos,70,634.1M,0.6,Chain
+INJ,Injective,71,613.7M,0.6,Chain / AI
+XDC,XDC Network,72,573.4M,0.6,Chain / RWA
+STX,Stacks,75,493.2M,0.5,Chain
+CAKE,PancakeSwap,76,486.3M,0.5,DeFi
+ETHFI,ether.fi,78,452.9M,0.5,DeFi
+DASH,Dash,79,452.4M,0.5,Currency
+FIL,Filecoin,80,444.8M,0.4,Infra / DePin
+FLR,Flare,82,422.5M,0.4,Chain
+VET,VeChain,84,398M,0.4,Chain / RWA
+PYTH,Pyth Network,86,384.7M,0.4,Blockchain Infrastructure / Infra
+RAY,Raydium,87,357.5M,0.4,DeFi
+WLFI,World Liberty Financial,88,352.1M,0.4,DeFi
+APT,Aptos,89,339.7M,0.3,Chain
+TIA,Celestia,90,329.9M,0.3,Chain / RWA
+AERO,Aerodrome Finance,91,321.6M,0.3,DeFi
+FF,Falcon Finance,93,307.1M,0.3,DeFi
+FET,Artificial Superintelligence Alliance,94,300.4M,0.3,Infra / AI
+BTT,BitTorrent [New],95,292.4M,0.3,Blockchain Services / DePin
+SEI,Sei,97,279.1M,0.3,Chain
+BSV,Bitcoin SV,98,276.9M,0.3,Currency
+CRV,Curve DAO Token,100,273.3M,0.3,DeFi
+SUN,Sun [New],101,268.4M,0.3,Currency / DeFi
+XTZ,Tezos,103,248.7M,0.2,Chain
+LUNC,Terra Classic,104,236.8M,0.2,Chain
+VIRTUAL,Virtuals Protocol,106,236.1M,0.2,Blockchain Infrastructure / Gaming
+XPL,Plasma,109,228.8M,0.2,Blockchain
+PENDLE,Pendle,110,207.3M,0.2,DeFi
+STRK,Starknet,112,201M,0.2,Chain
+LDO,Lido DAO,113,195.4M,0.2,DeFi
+RUNE,THORChain,117,187M,0.2,Chain
+IMX,Immutable,118,182M,0.2,Chain
+DCR,Decred,120,180.4M,0.2,Currency
+GRT,The Graph,122,177.9M,0.2,Infra / AI
+CFX,Conflux,124,173.2M,0.2,Chain
+SOON,SOON,125,171M,0.2,NFT
+OP,Optimism,126,166.8M,0.2,Chain
+ZBCN,Zebec Network,127,157.4M,0.2,DeFi
+AR,Arweave,131,149M,0.1,Infra / DePin
+ENS,Ethereum Name Service,134,142.6M,0.1,Blockchain Services
+JTO,Jito,141,128.9M,0.1,DeFi
+TWT,Trust Wallet Token,143,125M,0.1,Blockchain Services
+SYRUP,Maple Finance,169,88.3M,0.1,DeFi
